@@ -79,11 +79,11 @@ RUN docker-php-ext-install \
     sockets
 
 # install pecl
-RUN pecl install memcache-8.2 \
+RUN pecl install memcached-3.4.0 \
     && pecl install mongodb-2.5.10
 
 RUN docker-php-ext-enable \
-    memcache \
+    memcached \
     mongodb
 
 # install composer
