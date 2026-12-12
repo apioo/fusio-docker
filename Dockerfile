@@ -117,35 +117,41 @@ COPY ./php/fusio.ini "${PHP_INI_DIR}/conf.d/fusio.ini"
 RUN cd /var/www/html/fusio
 
 # install apps
-RUN mkdir /var/www/html/fusio/public/apps/fusio
-RUN wget -O /var/www/html/fusio/public/apps/fusio/fusio.zip "https://github.com/apioo/fusio-apps-backend/releases/download/v${FUSIO_APP_BACKEND}/fusio.zip"
-RUN cd /var/www/html/fusio/public/apps/fusio && unzip fusio.zip
-RUN rm /var/www/html/fusio/public/apps/fusio/fusio.zip
+RUN mkdir /var/www/html/fusio/public/apps/fusio \
+    && cd /var/www/html/fusio/public/apps/fusio \
+    && wget -O fusio.zip "https://github.com/apioo/fusio-apps-backend/releases/download/v${FUSIO_APP_BACKEND}/fusio.zip" \
+    && unzip fusio.zip \
+    && rm fusio.zip
 
-RUN mkdir /var/www/html/fusio/public/apps/developer
-RUN wget -O /var/www/html/fusio/public/apps/developer/developer.zip "https://github.com/apioo/fusio-apps-developer/releases/download/v${FUSIO_APP_DEVELOPER}/developer.zip"
-RUN cd /var/www/html/fusio/public/apps/developer && unzip developer.zip
-RUN rm /var/www/html/fusio/public/apps/developer/developer.zip
+RUN mkdir /var/www/html/fusio/public/apps/developer \
+    && cd /var/www/html/fusio/public/apps/developer \
+    && wget -O developer.zip "https://github.com/apioo/fusio-apps-developer/releases/download/v${FUSIO_APP_DEVELOPER}/developer.zip" \
+    && unzip developer.zip \
+    && rm developer.zip
 
-RUN mkdir /var/www/html/fusio/public/apps/account
-RUN wget -O /var/www/html/fusio/public/apps/account/account.zip "https://github.com/apioo/fusio-apps-account/releases/download/v${FUSIO_APP_ACCOUNT}/account.zip"
-RUN cd /var/www/html/fusio/public/apps/account && unzip account.zip
-RUN rm /var/www/html/fusio/public/apps/account/account.zip
+RUN mkdir /var/www/html/fusio/public/apps/account \
+    && cd /var/www/html/fusio/public/apps/account \
+    && wget -O account.zip "https://github.com/apioo/fusio-apps-account/releases/download/v${FUSIO_APP_ACCOUNT}/account.zip" \
+    && unzip account.zip \
+    && rm account.zip
 
-RUN wget -O /var/www/html/fusio/public/apps/redoc.zip "https://github.com/apioo/fusio-apps-redoc/archive/refs/tags/v${FUSIO_APP_REDOC}.zip"
-RUN cd /var/www/html/fusio/public/apps && unzip redoc.zip
-RUN rm /var/www/html/fusio/public/apps/redoc.zip
-RUN cd /var/www/html/fusio/public/apps && mv fusio-apps-redoc-${FUSIO_APP_REDOC} redoc
+RUN cd /var/www/html/fusio/public/apps \
+    && wget -O redoc.zip "https://github.com/apioo/fusio-apps-redoc/archive/refs/tags/v${FUSIO_APP_REDOC}.zip" \
+    && unzip redoc.zip \
+    && rm redoc.zip \
+    && mv fusio-apps-redoc-${FUSIO_APP_REDOC} redoc
 
-RUN wget -O /var/www/html/fusio/public/apps/agent.zip "https://github.com/apioo/fusio-apps-agent/archive/refs/tags/v${FUSIO_APP_AGENT}.zip"
-RUN cd /var/www/html/fusio/public/apps && unzip agent.zip
-RUN rm /var/www/html/fusio/public/apps/agent.zip
-RUN cd /var/www/html/fusio/public/apps && mv fusio-apps-agent-${FUSIO_APP_AGENT} agent
+RUN mkdir /var/www/html/fusio/public/apps/agent \
+    && cd /var/www/html/fusio/public/apps/agent \
+    && wget -O agent.zip "https://github.com/apioo/fusio-apps-agent/releases/download/v${FUSIO_APP_AGENT}/agent.zip" \
+    && unzip agent.zip \
+    && rm agent.zip
 
-RUN wget -O /var/www/html/fusio/public/apps/form.zip "https://github.com/apioo/fusio-apps-form/archive/refs/tags/v${FUSIO_APP_FORM}.zip"
-RUN cd /var/www/html/fusio/public/apps && unzip form.zip
-RUN rm /var/www/html/fusio/public/apps/form.zip
-RUN cd /var/www/html/fusio/public/apps && mv fusio-apps-form-${FUSIO_APP_FORM} form
+RUN mkdir /var/www/html/fusio/public/apps/form \
+    && cd /var/www/html/fusio/public/apps/form \
+    && wget -O form.zip "https://github.com/apioo/fusio-apps-form/releases/download/v${FUSIO_APP_FORM}/form.zip" \
+    && unzip form.zip \
+    && rm form.zip
 
 # clean up files
 RUN rm /var/www/html/fusio/public/install.php
