@@ -143,6 +143,16 @@ RUN cd /var/www/html/fusio/public/apps && unzip redoc.zip
 RUN rm /var/www/html/fusio/public/apps/redoc.zip
 RUN cd /var/www/html/fusio/public/apps && mv fusio-apps-redoc-${FUSIO_APP_REDOC} redoc
 
+RUN wget -O /var/www/html/fusio/public/apps/agent.zip "https://github.com/apioo/fusio-apps-agent/archive/refs/tags/v${FUSIO_APP_AGENT}.zip"
+RUN cd /var/www/html/fusio/public/apps && unzip agent.zip
+RUN rm /var/www/html/fusio/public/apps/agent.zip
+RUN cd /var/www/html/fusio/public/apps && mv fusio-apps-agent-${FUSIO_APP_AGENT} agent
+
+RUN wget -O /var/www/html/fusio/public/apps/form.zip "https://github.com/apioo/fusio-apps-form/archive/refs/tags/v${FUSIO_APP_FORM}.zip"
+RUN cd /var/www/html/fusio/public/apps && unzip form.zip
+RUN rm /var/www/html/fusio/public/apps/form.zip
+RUN cd /var/www/html/fusio/public/apps && mv fusio-apps-form-${FUSIO_APP_FORM} form
+
 # clean up files
 RUN rm /var/www/html/fusio/public/install.php
 RUN rm -r /tmp/pear
