@@ -80,32 +80,32 @@ RUN docker-php-ext-install \
 
 # install pecl
 RUN pecl install memcached-3.4.0 \
-    && pecl install mongodb-2.5.10
-
-RUN docker-php-ext-enable \
-    memcached \
-    mongodb
+    && pecl install mongodb-2.5.10 \
+    && docker-php-ext-enable memcached mongodb \
+    && rm -rf /tmp/pear
 
 # install composer
-RUN wget -O /usr/bin/composer https://getcomposer.org/download/${COMPOSER_VERSION}/composer.phar
-RUN echo "${COMPOSER_SHA256} */usr/bin/composer" | sha256sum -c -
-RUN chmod +x /usr/bin/composer
+RUN wget -O /usr/bin/composer https://getcomposer.org/download/${COMPOSER_VERSION}/composer.phar \
+    && echo "${COMPOSER_SHA256} */usr/bin/composer" | sha256sum -c - \
+    && chmod +x /usr/bin/composer
 
 # install fusio
-RUN mkdir /var/www/html/fusio
-RUN wget -O /var/www/html/fusio/fusio.zip "https://github.com/apioo/fusio/releases/download/v${FUSIO_VERSION}/fusio.zip"
-RUN cd /var/www/html/fusio && unzip fusio.zip
-RUN rm /var/www/html/fusio/fusio.zip
+RUN mkdir /var/www/html/fusio \
+    && cd /var/www/html/fusio \
+    && wget -O fusio.zip "https://github.com/apioo/fusio/releases/download/v${FUSIO_VERSION}/fusio.zip" \
+    && unzip fusio.zip \
+    && rm fusio.zip
 COPY ./fusio /var/www/html/fusio
-RUN cd /var/www/html/fusio && /usr/bin/composer install --no-dev --classmap-authoritative
-RUN chmod +x /var/www/html/fusio/bin/fusio
+RUN cd /var/www/html/fusio \
+    && /usr/bin/composer install --no-dev --classmap-authoritative \
+    && /usr/bin/composer clear-cache \
+    && chmod +x bin/fusio
 
 # apache config
-RUN rm /etc/apache2/sites-available/*.conf
-RUN rm /etc/apache2/sites-enabled/*.conf
+RUN rm /etc/apache2/sites-available/*.conf /etc/apache2/sites-enabled/*.conf
 COPY ./apache/fusio.conf /etc/apache2/sites-available/fusio.conf
-RUN a2enmod rewrite
-RUN a2ensite fusio
+RUN a2enmod rewrite \
+    && a2ensite fusio
 
 # supervisor config
 COPY supervisor/fusio.conf /etc/supervisor/conf.d/fusio.conf
@@ -113,8 +113,6 @@ COPY supervisor/fusio.conf /etc/supervisor/conf.d/fusio.conf
 # php config
 RUN mv "${PHP_INI_DIR}/php.ini-production" "${PHP_INI_DIR}/php.ini"
 COPY ./php/fusio.ini "${PHP_INI_DIR}/conf.d/fusio.ini"
-
-RUN cd /var/www/html/fusio
 
 # install apps
 RUN mkdir /var/www/html/fusio/public/apps/fusio \
@@ -155,7 +153,6 @@ RUN mkdir /var/www/html/fusio/public/apps/form \
 
 # clean up files
 RUN rm /var/www/html/fusio/public/install.php
-RUN rm -r /tmp/pear
 
 # chown
 RUN chown -R www-data: /var/www/html/fusio
