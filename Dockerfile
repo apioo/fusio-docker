@@ -1,4 +1,4 @@
-FROM php:8.4-apache
+FROM php:8.5-apache
 LABEL org.opencontainers.image.authors="Christoph Kappestein <christoph.kappestein@gmail.com>"
 LABEL org.opencontainers.image.url="https://www.fusio-project.org"
 LABEL org.opencontainers.image.documentation="https://docs.fusio-project.org"
@@ -31,10 +31,12 @@ ENV FUSIO_WORKER_JAVASCRIPT=""
 ENV FUSIO_WORKER_PHP=""
 ENV FUSIO_WORKER_PYTHON=""
 
-ARG FUSIO_VERSION="7.2.1"
-ARG FUSIO_APP_BACKEND="7.2.0"
-ARG FUSIO_APP_DEVELOPER="7.2.1"
+ARG FUSIO_VERSION="7.3.0"
+ARG FUSIO_APP_BACKEND="7.3.0"
+ARG FUSIO_APP_DEVELOPER="7.3.0"
 ARG FUSIO_APP_ACCOUNT="2.4.0"
+ARG FUSIO_APP_AGENT="0.1.2"
+ARG FUSIO_APP_FORM="0.1.1"
 ARG FUSIO_APP_REDOC="1.0.4"
 
 ARG COMPOSER_VERSION="2.10.2"
@@ -84,7 +86,7 @@ RUN docker-php-ext-install \
 
 # install pecl
 RUN pecl install memcache-8.2 \
-    && pecl install mongodb-2.4.1
+    && pecl install mongodb-2.5.10
 
 RUN docker-php-ext-enable \
     memcache \
