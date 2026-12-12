@@ -65,21 +65,15 @@ RUN apt-get update && apt-get -y install --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 # install php extensions
+# note: curl, dom, mbstring, opcache, pdo, simplexml and xml are already built into the php base image
 RUN docker-php-ext-install \
     pgsql \
     mysqli \
-    pdo \
     pdo_mysql \
     pdo_pgsql \
-    simplexml \
-    dom \
     bcmath \
-    curl \
     zip \
-    mbstring \
-    opcache \
     intl \
-    xml \
     gd \
     soap \
     sockets
