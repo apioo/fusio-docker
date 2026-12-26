@@ -1416,20 +1416,20 @@
         },
         {
             "name": "fusio/adapter-memcache",
-            "version": "v6.2.0",
+            "version": "v6.3.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/apioo/fusio-adapter-memcache.git",
-                "reference": "fe89ea73ab03be003ef153cf23d8074debd8e7eb"
+                "reference": "543dda9957aaa02c615f408947c7bca9560ca154"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/apioo/fusio-adapter-memcache/zipball/fe89ea73ab03be003ef153cf23d8074debd8e7eb",
-                "reference": "fe89ea73ab03be003ef153cf23d8074debd8e7eb",
+                "url": "https://api.github.com/repos/apioo/fusio-adapter-memcache/zipball/543dda9957aaa02c615f408947c7bca9560ca154",
+                "reference": "543dda9957aaa02c615f408947c7bca9560ca154",
                 "shasum": ""
             },
             "require": {
-                "ext-memcache": "*",
+                "ext-memcached": "*",
                 "fusio/engine": "^6.0",
                 "php": ">=8.1"
             },
@@ -1461,7 +1461,7 @@
             ],
             "support": {
                 "issues": "https://github.com/apioo/fusio-adapter-memcache/issues",
-                "source": "https://github.com/apioo/fusio-adapter-memcache/tree/v6.2.0"
+                "source": "https://github.com/apioo/fusio-adapter-memcache/tree/v6.3.1"
             },
             "funding": [
                 {
@@ -1477,7 +1477,7 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2025-12-25T16:17:53+00:00"
+            "time": "2026-12-26T10:04:44+00:00"
         },
         {
             "name": "fusio/adapter-mongodb",
